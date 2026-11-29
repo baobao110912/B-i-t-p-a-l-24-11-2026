@@ -11,6 +11,7 @@ body {
     color: #f8fafc;
     overflow: hidden;
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
 }
 
@@ -27,9 +28,10 @@ body {
 /* Progress Bar */
 .progress-bar-container {
     width: 100%;
-    height: 6px;
+    height: clamp(4px, 0.45vh, 8px);
     background-color: rgba(255, 255, 255, 0.1);
     z-index: 100;
+    flex-shrink: 0;
 }
 
 .progress-bar-fill {
@@ -43,23 +45,23 @@ body {
 .slides-viewport {
     position: relative;
     flex: 1;
+    min-height: 0;
     width: 100%;
-    height: calc(100% - 56px);
 }
 
 .slide {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    padding: 40px 70px;
+    padding: clamp(16px, 3vh, 48px) clamp(20px, 5vw, 90px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    overflow-y: auto;
     transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
@@ -71,19 +73,19 @@ body {
 }
 
 .slide-inner {
-    max-width: 1360px;
+    max-width: min(92vw, 1920px);
     width: 100%;
-    margin: 0 auto;
+    margin: auto;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: clamp(16px, 2.5vh, 36px);
 }
 
-/* Typography - Tên TO, Nổi bật */
+/* Typography - Co giãn tự động từ Mobile, Full HD, 2K đến 4K */
 .header-zone {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: clamp(6px, 0.8vh, 12px);
 }
 
 .tag-pill {
@@ -92,15 +94,15 @@ body {
     background: rgba(56, 189, 248, 0.15);
     border: 1px solid #38bdf8;
     color: #38bdf8;
-    padding: 6px 16px;
+    padding: clamp(4px, 0.55vh, 8px) clamp(12px, 1.1vw, 22px);
     border-radius: 50px;
-    font-size: 13px;
+    font-size: clamp(11px, 0.85vw, 16px);
     font-weight: 700;
     letter-spacing: 1.5px;
 }
 
 .main-title {
-    font-size: 56px;
+    font-size: clamp(28px, 3.3vw, 76px);
     font-weight: 900;
     letter-spacing: -1px;
     line-height: 1.1;
@@ -112,7 +114,7 @@ body {
 }
 
 .sub-title {
-    font-size: 19px;
+    font-size: clamp(14px, 1.25vw, 26px);
     font-weight: 500;
     color: #94a3b8;
     letter-spacing: 0.5px;
@@ -122,37 +124,37 @@ body {
 .content-grid-2 {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
-    gap: 36px;
+    gap: clamp(20px, 2.5vw, 48px);
     align-items: center;
 }
 
 .content-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    gap: clamp(16px, 2vw, 38px);
 }
 
 /* Slide 1 Components */
 .info-box {
     background: rgba(30, 41, 59, 0.65);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
-    padding: 32px;
+    border-radius: clamp(12px, 1.1vw, 22px);
+    padding: clamp(20px, 2.2vw, 44px);
     backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: clamp(16px, 1.8vh, 30px);
 }
 
 .box-heading {
-    font-size: 20px;
+    font-size: clamp(16px, 1.35vw, 28px);
     font-weight: 800;
     color: #38bdf8;
     letter-spacing: 1px;
 }
 
 .box-text {
-    font-size: 18px;
+    font-size: clamp(15px, 1.15vw, 24px);
     line-height: 1.6;
     color: #e2e8f0;
 }
@@ -160,42 +162,42 @@ body {
 .kpi-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    padding-top: 16px;
+    gap: clamp(14px, 1.5vw, 28px);
+    padding-top: clamp(12px, 1.5vh, 22px);
     border-top: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 .kpi-num {
-    font-size: 42px;
+    font-size: clamp(30px, 2.7vw, 58px);
     font-weight: 900;
     color: #fbbf24;
 }
 
 .kpi-label {
-    font-size: 14px;
+    font-size: clamp(12px, 0.95vw, 19px);
     color: #cbd5e1;
 }
 
 /* Media Frames (.WebP & .WebM) */
 .media-frame {
     background: #1e293b;
-    border-radius: 16px;
-    padding: 12px;
+    border-radius: clamp(12px, 1.1vw, 22px);
+    padding: clamp(8px, 0.85vw, 18px);
     border: 1px solid rgba(56, 189, 248, 0.3);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .media-asset {
     width: 100%;
-    height: 310px;
+    height: clamp(220px, 34vh, 480px);
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: clamp(8px, 0.7vw, 14px);
     display: block;
 }
 
 .media-caption {
-    margin-top: 10px;
-    font-size: 13px;
+    margin-top: clamp(8px, 0.8vh, 14px);
+    font-size: clamp(12px, 0.85vw, 17px);
     color: #94a3b8;
     text-align: center;
     font-style: italic;
@@ -205,28 +207,28 @@ body {
 .card-block {
     background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
     border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 16px;
-    padding: 30px;
+    border-radius: clamp(12px, 1.1vw, 22px);
+    padding: clamp(20px, 2vw, 40px);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: clamp(10px, 1.2vh, 20px);
 }
 
 .card-number {
-    font-size: 36px;
+    font-size: clamp(26px, 2.3vw, 48px);
     font-weight: 900;
     color: #38bdf8;
     opacity: 0.8;
 }
 
 .card-title {
-    font-size: 20px;
+    font-size: clamp(16px, 1.3vw, 26px);
     font-weight: 800;
     color: #ffffff;
 }
 
 .card-desc {
-    font-size: 16px;
+    font-size: clamp(14px, 1.05vw, 21px);
     line-height: 1.6;
     color: #cbd5e1;
 }
@@ -234,12 +236,12 @@ body {
 .bottom-banner {
     background: rgba(251, 191, 36, 0.12);
     border-left: 5px solid #fbbf24;
-    padding: 18px 24px;
+    padding: clamp(14px, 1.4vh, 24px) clamp(18px, 1.8vw, 32px);
     border-radius: 8px;
 }
 
 .banner-text {
-    font-size: 17px;
+    font-size: clamp(14px, 1.1vw, 22px);
     font-weight: 600;
     color: #fef3c7;
 }
@@ -248,28 +250,28 @@ body {
 .tech-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: clamp(10px, 1.3vh, 22px);
 }
 
 .tech-row {
     background: rgba(30, 41, 59, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    padding: 18px 22px;
-    border-radius: 12px;
+    padding: clamp(12px, 1.3vh, 24px) clamp(16px, 1.6vw, 30px);
+    border-radius: clamp(10px, 0.9vw, 16px);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: clamp(4px, 0.5vh, 10px);
 }
 
 .tech-badge {
-    font-size: 15px;
+    font-size: clamp(13px, 1vw, 20px);
     font-weight: 800;
     color: #38bdf8;
     letter-spacing: 0.8px;
 }
 
 .tech-detail {
-    font-size: 15px;
+    font-size: clamp(13.5px, 1vw, 20px);
     color: #e2e8f0;
     line-height: 1.5;
 }
@@ -278,7 +280,7 @@ body {
 .case-card {
     background: rgba(30, 41, 59, 0.75);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
+    border-radius: clamp(12px, 1.1vw, 22px);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -286,7 +288,7 @@ body {
 
 .case-img-wrap {
     width: 100%;
-    height: 180px;
+    height: clamp(150px, 20vh, 280px);
     overflow: hidden;
 }
 
@@ -297,34 +299,34 @@ body {
 }
 
 .case-city {
-    margin: 18px 22px 4px;
-    font-size: 13px;
+    margin: clamp(14px, 1.4vh, 24px) clamp(16px, 1.5vw, 30px) 4px;
+    font-size: clamp(11px, 0.85vw, 16px);
     font-weight: 800;
     color: #fbbf24;
     letter-spacing: 1.5px;
 }
 
 .case-name {
-    margin: 0 22px 10px;
-    font-size: 18px;
+    margin: 0 clamp(16px, 1.5vw, 30px) clamp(8px, 0.8vh, 14px);
+    font-size: clamp(15px, 1.15vw, 24px);
     font-weight: 800;
     color: #ffffff;
 }
 
 .case-desc {
-    margin: 0 22px 22px;
-    font-size: 14.5px;
+    margin: 0 clamp(16px, 1.5vw, 30px) clamp(16px, 1.6vh, 30px);
+    font-size: clamp(13.5px, 0.98vw, 19px);
     line-height: 1.55;
     color: #cbd5e1;
 }
 
 /* Slide 5 Challenges & Solutions */
 .column-box {
-    border-radius: 16px;
-    padding: 30px;
+    border-radius: clamp(12px, 1.1vw, 22px);
+    padding: clamp(20px, 2vw, 40px);
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: clamp(14px, 1.6vh, 26px);
 }
 
 .challenge-box {
@@ -338,7 +340,7 @@ body {
 }
 
 .col-header {
-    font-size: 22px;
+    font-size: clamp(17px, 1.4vw, 28px);
     font-weight: 800;
     letter-spacing: 0.5px;
 }
@@ -348,13 +350,14 @@ body {
 
 .list-item {
     display: flex;
-    gap: 14px;
+    gap: clamp(10px, 1vw, 18px);
     align-items: flex-start;
 }
 
 .item-bullet {
-    width: 28px;
-    height: 28px;
+    width: clamp(24px, 1.8vw, 36px);
+    height: clamp(24px, 1.8vw, 36px);
+    font-size: clamp(13px, 0.95vw, 18px);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -375,7 +378,7 @@ body {
 }
 
 .item-content {
-    font-size: 16px;
+    font-size: clamp(14px, 1.05vw, 21px);
     line-height: 1.55;
     color: #e2e8f0;
 }
@@ -384,20 +387,17 @@ body {
    HIỆU ỨNG ĐỐI TƯỢNG PPTX: FLY IN vs NONE
    ========================================================= */
 
-/* 1. Tương đương Fly In của PPTX (Trạng thái ban đầu / Đảo ngược khi rời slide) */
 .fly-in {
     opacity: 0;
     transform: translateY(55px);
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
 }
 
-/* Trạng thái kích hoạt tự động khi đến Slide */
 .fly-in.animate-in {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* 2. Tương đương None trong PPTX (Hiển thị tức thì, không chuyển động) */
 .none-effect {
     opacity: 1 !important;
     transform: none !important;
@@ -407,16 +407,17 @@ body {
 
 /* Footer Controls */
 .controls-footer {
-    height: 50px;
-    padding: 0 70px;
+    height: clamp(42px, 4.2vh, 64px);
+    padding: 0 clamp(20px, 5vw, 90px);
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: rgba(15, 23, 42, 0.85);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 14px;
+    font-size: clamp(12px, 0.9vw, 18px);
     color: #94a3b8;
     z-index: 50;
+    flex-shrink: 0;
 }
 
 .controls-footer strong {
@@ -425,7 +426,57 @@ body {
 
 .slide-counter {
     font-weight: 800;
-    font-size: 16px;
+    font-size: clamp(14px, 1.05vw, 21px);
     color: #ffffff;
     letter-spacing: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (Tablet, Mobile & Màn hình thấp)
+   ========================================================= */
+
+/* Tablet ngang & Laptop nhỏ (<= 1024px) */
+@media (max-width: 1024px) {
+    .content-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet dọc & Điện thoại (<= 768px) */
+@media (max-width: 768px) {
+    .slide {
+        justify-content: flex-start;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .content-grid-2,
+    .content-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-hint {
+        font-size: 11px;
+    }
+}
+
+/* Màn hình có chiều cao thấp (ví dụ laptop 1366x768 hoặc xoay ngang điện thoại) */
+@media (max-height: 720px) and (min-width: 769px) {
+    .slide {
+        justify-content: flex-start;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .slide-inner {
+        gap: 14px;
+    }
+
+    .media-asset {
+        height: 220px;
+    }
+
+    .case-img-wrap {
+        height: 135px;
+    }
 }
