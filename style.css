@@ -405,6 +405,58 @@ body {
     animation: none !important;
 }
 
+/* =========================================================
+   NÚT CHUYỂN SLIDE CHO THIẾT BỊ CẢM ỨNG (ẨN TRÊN MÁY TÍNH KHÔNG CẢM ỨNG)
+   ========================================================= */
+
+.touch-nav-controls {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .touch-nav-controls {
+        position: fixed;
+        right: clamp(12px, 3vw, 24px);
+        bottom: clamp(56px, 8vh, 84px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 90;
+    }
+
+    .touch-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.55);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .touch-nav-btn:active:not(:disabled) {
+        transform: scale(0.95);
+        background: rgba(56, 189, 248, 0.28);
+    }
+
+    .touch-nav-btn:disabled {
+        opacity: 0.35;
+        pointer-events: none;
+    }
+}
+
 /* Footer Controls */
 .controls-footer {
     height: clamp(42px, 4.2vh, 64px);
@@ -447,7 +499,7 @@ body {
     .slide {
         justify-content: flex-start;
         padding-top: 24px;
-        padding-bottom: 24px;
+        padding-bottom: 124px;
     }
 
     .content-grid-2,
